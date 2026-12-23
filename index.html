@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Георгий Жавнерович">
+<title>Искусственный интеллект — курс внеурочной деятельности: структура и содержание</title>
+
+<style>
+  :root{
+    --ink:#16202b;
+    --muted:#5d6d7e;
+    --primary:#1c3f66;
+    --primary-dark:#122b47;
+    --accent:#9a7b3c;
+    --line:#dbe2ea;
+    --line-soft:#e7edf3;
+    --bg:#eef1f5;
+    --card:#ffffff;
+    --soft:#f6f8fa;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PT Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+  }
+
+  .page{max-width:1060px;margin:0 auto;padding:30px 20px 64px}
+
+  /* ── Кнопка PDF ──────────────────────────────── */
+  .pdf-toolbar{
+    position:fixed;
+    top:18px;
+    right:18px;
+    z-index:100;
+  }
+
+  .pdf-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 16px;
+    border:1px solid var(--primary);
+    border-radius:8px;
+    background:var(--primary);
+    color:#fff;
+    font:inherit;
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.01em;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(18,43,71,.18);
+    transition:background .15s ease, transform .15s ease, opacity .15s ease;
+  }
+
+  .pdf-btn:hover{background:var(--primary-dark); transform:translateY(-1px)}
+  .pdf-btn:active{transform:translateY(0)}
+  .pdf-btn:disabled{opacity:.65; cursor:wait; transform:none}
+
+  /* ── Шапка документа ─────────────────────────── */
+  .doc-header{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:30px 34px 28px;
+    margin-bottom:20px;
+    box-shadow:0 1px 2px rgba(18,43,71,.04);
+  }
+
+  .doc-header::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:4px;
+    background:linear-gradient(180deg,var(--primary) 0 68%,var(--accent) 68% 100%);
+    border-radius:12px 0 0 12px;
+  }
+
+  .eyebrow{
+    margin:0 0 10px;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+
+  h1{
+    margin:0 0 10px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;
+    font-size:32px;
+    line-height:1.2;
+    color:var(--primary-dark);
+  }
+
+  .subtitle{margin:0;color:var(--muted);font-size:15.5px}
+
+  .author{
+    margin:14px 0 0;
+    font-size:13.5px;
+    color:var(--muted);
+  }
+
+  .author strong{
+    color:var(--primary-dark);
+    font-weight:700;
+  }
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+  .chip{
+    display:inline-block;
+    padding:4px 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#f2f6fa;
+    color:var(--primary);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.01em;
+  }
+
+  /* ── Секции ──────────────────────────────────── */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:26px 30px 30px;
+    margin-bottom:20px;
+    box-shadow:0 1px 2px rgba(18,43,71,.04);
+  }
+
+  h2{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin:0 0 16px;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:.01em;
+    color:var(--primary);
+  }
+
+  h2 .num{
+    flex:none;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:var(--accent);
+    border:1px solid rgba(154,123,60,.45);
+    border-radius:4px;
+    padding:2px 7px;
+  }
+
+  h3{
+    margin:22px 0 10px;
+    font-size:15.5px;
+    font-weight:700;
+    color:var(--primary-dark);
+  }
+
+  h3:first-of-type{margin-top:0}
+
+  h4{
+    margin:0 0 8px;
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    color:var(--primary);
+  }
+
+  .lead{margin:0 0 16px;color:var(--muted)}
+  .note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+
+  /* ── Таблицы ─────────────────────────────────── */
+  .table-wrap{
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow-x:auto;
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+
+  th{
+    background:var(--primary);
+    color:#fff;
+    font-weight:600;
+    text-align:left;
+    padding:11px 14px;
+    font-size:12.5px;
+    letter-spacing:.03em;
+    vertical-align:bottom;
+  }
+
+  td{
+    padding:11px 14px;
+    border-bottom:1px solid var(--line-soft);
+    vertical-align:top;
+  }
+
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:not(.group):nth-child(even) td{background:#fafbfc}
+  tbody tr:not(.group):hover td{background:#f3f7fb}
+
+  .c-no{width:46px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+  .c-fmt{width:102px;white-space:nowrap}
+  .c-h{width:58px;text-align:center;font-variant-numeric:tabular-nums}
+  th.c-h{text-align:center}
+
+  tr.total td{
+    background:#f2f6fa !important;
+    font-weight:700;
+    color:var(--primary-dark);
+    border-top:1px solid var(--line);
+  }
+
+  tr.group td{
+    background:#e9eff5 !important;
+    font-weight:700;
+    color:var(--primary-dark);
+    font-size:13.5px;
+    letter-spacing:.02em;
+  }
+
+  tr.group:hover td{background:#e9eff5 !important}
+
+  /* ── Списки ──────────────────────────────────── */
+  ul.dash{list-style:none;margin:0;padding:0}
+
+  ul.dash li{position:relative;padding-left:20px;margin-bottom:7px}
+  ul.dash li:last-child{margin-bottom:0}
+
+  ul.dash li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:.68em;
+    width:10px;
+    height:1.5px;
+    background:var(--accent);
+  }
+
+  ol.num-list{list-style:none;counter-reset:n;margin:0;padding:0}
+
+  ol.num-list li{
+    counter-increment:n;
+    position:relative;
+    padding-left:30px;
+    margin-bottom:8px;
+  }
+
+  ol.num-list li:last-child{margin-bottom:0}
+
+  ol.num-list li::before{
+    content:counter(n);
+    position:absolute;
+    left:0;
+    top:2px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#eef2f7;
+    color:var(--primary);
+    font-size:12px;
+    font-weight:700;
+    line-height:20px;
+    text-align:center;
+  }
+
+  /* ── Сетки ───────────────────────────────────── */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+
+  .panel{
+    background:var(--soft);
+    border:1px solid var(--line-soft);
+    border-radius:8px;
+    padding:16px 20px;
+  }
+
+  /* ── Подвал ──────────────────────────────────── */
+  .doc-footer{
+    margin-top:26px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (max-width:820px){
+    .grid-2,.grid-3{grid-template-columns:1fr;gap:18px}
+    .doc-header{padding:24px 22px}
+    .card{padding:22px 20px 24px}
+    h1{font-size:26px}
+    h2{font-size:17px}
+    .pdf-toolbar{top:10px;right:10px}
+  }
+
+  @media (max-width:520px){
+    .page{padding:18px 12px 40px}
+    table{font-size:13px}
+    td,th{padding:9px 10px}
+    .c-fmt{width:auto}
+  }
+
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .page{max-width:none;padding:0}
+
+    .doc-header,.card{
+      border:none;
+      box-shadow:none;
+      padding:0 0 10px;
+      margin-bottom:14px;
+      break-inside:avoid;
+    }
+
+    .doc-header::before{display:none}
+    h2{margin-top:14px}
+    tr{break-inside:avoid}
+    .table-wrap{overflow:visible;border-radius:0}
+
+    .pdf-toolbar,
+    .no-pdf{
+      display:none !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="pdf-toolbar no-pdf">
+  <button id="save-pdf" class="pdf-btn" type="button" aria-label="Сохранить документ в PDF">
+    Сохранить в PDF
+  </button>
+</div>
+
+<div class="page" id="course-document">
+
+  <header class="doc-header">
+    <p class="eyebrow">Программа курса внеурочной деятельности</p>
+    <h1>Искусственный интеллект</h1>
+    <p class="subtitle">Структура и содержание курса: модульный принцип, пять тематических блоков, практика в «песочницах» нейросетей и проектная защита.</p>
+    <p class="author">Автор: <strong>Георгий Жавнерович</strong></p>
+
+    <div class="chips">
+      <span class="chip">5 тематических блоков</span>
+      <span class="chip">17 часов</span>
+      <span class="chip">8 очно + 9 дистанционно</span>
+      <span class="chip">16 тем</span>
+    </div>
+  </header>
+
+  <!-- 1 -->
+  <section class="card">
+    <h2><span class="num">01</span>Структура курса</h2>
+    <p class="lead">Курс построен по модульному принципу и включает 5 тематических блоков.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-no">№</th>
+            <th>Блок</th>
+            <th class="c-h">Часы</th>
+            <th class="c-fmt">Формат</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-no">1</td>
+            <td>ИИ: Друг, Враг или Инструмент?</td>
+            <td class="c-h">4</td>
+            <td class="c-fmt">2 очно + 2 дист.</td>
+          </tr>
+          <tr>
+            <td class="c-no">2</td>
+            <td>Магия Слова: Промпт-инжиниринг</td>
+            <td class="c-h">3</td>
+            <td class="c-fmt">2 очно + 1 дист.</td>
+          </tr>
+          <tr>
+            <td class="c-no">3</td>
+            <td>Визуальный Код: Изображения и авторское право</td>
+            <td class="c-h">3</td>
+            <td class="c-fmt">1 очно + 2 дист.</td>
+          </tr>
+          <tr>
+            <td class="c-no">4</td>
+            <td>ИИ в физическом мире (робототехника)</td>
+            <td class="c-h">3</td>
+            <td class="c-fmt">2 очно + 1 дист.</td>
+          </tr>
+          <tr>
+            <td class="c-no">5</td>
+            <td>Ответственное будущее (проекты)</td>
+            <td class="c-h">4</td>
+            <td class="c-fmt">1 очно + 3 дист.</td>
+          </tr>
+          <tr class="total">
+            <td class="c-no"></td>
+            <td>Итого</td>
+            <td class="c-h">17</td>
+            <td class="c-fmt">8 очно + 9 дист.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card">
+    <h2><span class="num">02</span>Формы организации учебной деятельности и технологии обучения</h2>
+
+    <div class="grid-2">
+      <div>
+        <h3>Формы организации учебной деятельности</h3>
+        <ul class="dash">
+          <li>лекционно-дискуссионные занятия;</li>
+          <li>практические работы в «песочницах» нейросетей;</li>
+          <li>онлайн-квесты и исследовательские задания;</li>
+          <li>групповые проекты;</li>
+          <li>дебаты и ролевые игры;</li>
+          <li>проектная мастерская;</li>
+          <li>защита проектов.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Технологии обучения</h3>
+        <ul class="dash">
+          <li>технология критического мышления;</li>
+          <li>проектная технология;</li>
+          <li>технология проблемного обучения;</li>
+          <li>игровые технологии;</li>
+          <li>технология перевёрнутого класса (для дистанционных модулей);</li>
+          <li>кейс-технология.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card">
+    <h2><span class="num">03</span>Планируемые результаты</h2>
+
+    <h3>Личностные результаты</h3>
+    <p class="lead">Обучающийся научится:</p>
+    <ul class="dash">
+      <li>осознавать роль ИИ-технологий в развитии российского государства;</li>
+      <li>оценивать этические и моральные аспекты использования ИИ;</li>
+      <li>соблюдать правила цифровой безопасности;</li>
+      <li>проявлять критическое отношение к информации;</li>
+      <li>ориентироваться на принципы «Декларации об ответственной разработке ИИ»;</li>
+      <li>осознавать ценность жизни и возможные риски физического применения ИИ;</li>
+      <li>уважительно относиться к интеллектуальной собственности.</li>
+    </ul>
+
+    <h3>Метапредметные результаты</h3>
+    <div class="grid-3">
+      <div class="panel">
+        <h4>Познавательные УУД</h4>
+        <ul class="dash">
+          <li>выявлять закономерности и противоречия в данных;</li>
+          <li>оценивать достоверность информации по заданным критериям;</li>
+          <li>самостоятельно выбирать способ решения задачи;</li>
+          <li>формулировать гипотезы и аргументировать позицию.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h4>Коммуникативные УУД</h4>
+        <ul class="dash">
+          <li>формулировать суждения в устной и письменной форме;</li>
+          <li>участвовать в дискуссии, задавать вопросы по существу;</li>
+          <li>работать в команде, распределять роли;</li>
+          <li>публично представлять результаты проекта.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h4>Регулятивные УУД</h4>
+        <ul class="dash">
+          <li>самостоятельно составлять алгоритм решения задачи;</li>
+          <li>корректировать действия на основе новых обстоятельств;</li>
+          <li>давать адекватную самооценку деятельности.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Предметные результаты</h3>
+    <div class="grid-2">
+      <div>
+        <p class="lead">Обучающийся научится:</p>
+        <ul class="dash">
+          <li>различать достоверную и недостоверную информацию, сгенерированную ИИ;</li>
+          <li>составлять эффективные промпты для языковых и графических моделей;</li>
+          <li>создавать тексты, изображения и аудио с помощью ИИ;</li>
+          <li>распознавать дипфейки и голосовые клоны;</li>
+          <li>соблюдать правила академической честности при использовании ИИ;</li>
+          <li>подключать сервопривод к Arduino и управлять им через библиотеку <code>Servo.h</code>;</li>
+          <li>связывать облачный ИИ с физическими устройствами (компьютерное зрение → сигнал на микроконтроллер → движение сервопривода).</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="lead">Обучающийся получит возможность научиться:</p>
+        <ul class="dash">
+          <li>выявлять предвзятость в датасетах;</li>
+          <li>разрабатывать простые телеграм-боты с интеграцией ИИ;</li>
+          <li>создавать датасеты и обучать простейшие модели машинного обучения;</li>
+          <li>проектировать ИИ-помощников для решения прикладных задач.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card">
+    <h2><span class="num">04</span>Содержание курса (тематический план)</h2>
+    <p class="lead">В колонке «Направление ответственности» зафиксирован этический и правовой акцент каждой темы.</p>
+
+    <h3>Блок 1. ИИ: Друг, Враг или Инструмент? (4 ч)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-no">№</th>
+            <th>Тема</th>
+            <th class="c-fmt">Формат</th>
+            <th class="c-h">Часы</th>
+            <th>Направление ответственности</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-no">1</td>
+            <td>ИИ: Машина или Разум? Разрушаем голливудские мифы</td>
+            <td class="c-fmt">Очно</td>
+            <td class="c-h">1</td>
+            <td>Понимание ограничений ИИ</td>
+          </tr>
+          <tr>
+            <td class="c-no">2</td>
+            <td>Охота на фейки: отличаем правду от вымысла</td>
+            <td class="c-fmt">Дист.</td>
+            <td class="c-h">1</td>
+            <td>Критическое мышление, фактчекинг</td>
+          </tr>
+          <tr>
+            <td class="c-no">3</td>
+            <td>Анатомия нейросети: как машина учится на наших ошибках</td>
+            <td class="c-fmt">Очно</td>
+            <td class="c-h">1</td>
+            <td>Понимание природы данных</td>
+          </tr>
+          <tr>
+            <td class="c-no">4</td>
+            <td>Data-детективы: ищем «предвзятость» в датасетах</td>
+            <td class="c-fmt">Дист.</td>
+            <td class="c-h">1</td>
+            <td>Этика данных</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Блок 2. Магия Слова: Промпт-инжиниринг и Текст (3 ч)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-no">№</th>
+            <th>Тема</th>
+            <th class="c-fmt">Формат</th>
+            <th class="c-h">Часы</th>
+            <th>Направление ответственности</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-no">5</td>
+            <td>Искусство диалога с машиной: секреты промптов</td>
+            <td class="c-fmt">Очно</td>
+            <td class="c-h">1</td>
+            <td>Ответственность пользователя за результат</td>
+          </tr>
+          <tr>
+            <td class="c-no">6</td>
+            <td>Нейросеть-соавтор: пишем, не нарушая правил</td>
+            <td class="c-fmt">Дист.</td>
+            <td class="c-h">1</td>
+            <td>Академическая честность</td>
+          </tr>
+          <tr>
+            <td class="c-no">7</td>
+            <td>Цифровой наставник: ИИ для учёбы, а не для лени</td>
+            <td class="c-fmt">Очно</td>
+            <td class="c-h">1</td>
+            <td>ИИ как тьютор, а не шпаргалка</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Блок 3. Визуальный Код: Изображения и Авторское Право (3 ч)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-no">№</th>
+            <th>Тема</th>
+            <th class="c-fmt">Формат</th>
+            <th class="c-h">Часы</th>
+            <th>Направление ответственности</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-no">8</td>
+            <td>Цифровой художник: от запроса до шедевра</td>
+            <td class="c-fmt">Дист.</td>
+            <td class="c-h">1</td>
+            <td>Развитие насмотренности</td>
+          </tr>
+          <tr>
+            <td class="c-no">9</td>
+            <td>Лицензия на творчество: кому принадлежит нейро-арт?</td>
+            <td class="c-fmt">Очно</td>
+            <td class="c-h">1</td>
+            <td>Авторское право, этикет авторства</td>
+          </tr>
+          <tr>
+            <td class="c-no">10</td>
+            <td>Лицо в сети: дипфейки и цифровая безопасность</td>
+            <td class="c-fmt">Дист.</td>
+            <td class="c-h">1</td>
+            <td>Защита персональных данных</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Блок 4. ИИ в Физическом Мире (3 ч)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-no">№</th>
+            <th>Тема</th>
+            <th class="c-fmt">Формат</th>
+            <th class="c-h">Часы</th>
+            <th>Направление ответственности</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-no">11–12</td>
+            <td>Умные устройства: ИИ + Volvox EDU (сервоприводы)</td>
+            <td class="c-fmt">Очно</td>
+            <td class="c-h">2</td>
+            <td>Физическая безопасность алгоритмов</td>
+          </tr>
+          <tr>
+            <td class="c-no">13</td>
+            <td>Экология и ИИ: алгоритмы, спасающие планету</td>
+            <td class="c-fmt">Дист.</td>
+            <td class="c-h">1</td>
+            <td>Глобальная ответственность</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Блок 5. Ответственное Будущее (4 ч)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-no">№</th>
+            <th>Тема</th>
+            <th class="c-fmt">Формат</th>
+            <th class="c-h">Часы</th>
+            <th>Направление ответственности</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-no">14</td>
+            <td>Проектная мастерская: ИИ-помощник для школы</td>
+            <td class="c-fmt">Очно</td>
+            <td class="c-h">1</td>
+            <td>Социальная польза проектов</td>
+          </tr>
+          <tr>
+            <td class="c-no">15</td>
+            <td>Онлайн-консультация: тестирование идей</td>
+            <td class="c-fmt">Дист.</td>
+            <td class="c-h">2</td>
+            <td>Проверка на этичность</td>
+          </tr>
+          <tr>
+            <td class="c-no">16</td>
+            <td>Защита проектов и «Кодекс ответственного пользователя ИИ»</td>
+            <td class="c-fmt">Дист./Очно</td>
+            <td class="c-h">1</td>
+            <td>Коллективная ответственность</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card">
+    <h2><span class="num">05</span>Тематическое планирование</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-no">№</th>
+            <th>Тема</th>
+            <th class="c-h">Часы</th>
+            <th>Основные виды деятельности обучающихся</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="4">Блок 1. ИИ: Друг, Враг или Инструмент?</td></tr>
+          <tr>
+            <td class="c-no">1</td>
+            <td>ИИ: Машина или Разум?</td>
+            <td class="c-h">1</td>
+            <td>Анализировать мифы об ИИ; сопоставлять возможности человека и компьютера; участвовать в дискуссии</td>
+          </tr>
+          <tr>
+            <td class="c-no">2</td>
+            <td>Охота на фейки</td>
+            <td class="c-h">1</td>
+            <td>Работать с фактчек-сервисами; отличать «галлюцинации» ИИ; проверять источники</td>
+          </tr>
+          <tr>
+            <td class="c-no">3</td>
+            <td>Анатомия нейросети</td>
+            <td class="c-h">1</td>
+            <td>Моделировать работу нейрона; описывать структуру нейросети; сравнивать с мозгом человека</td>
+          </tr>
+          <tr>
+            <td class="c-no">4</td>
+            <td>Data-детективы</td>
+            <td class="c-h">1</td>
+            <td>Создавать датасет в табличном редакторе; выявлять предвзятость; представлять результаты в виде графика</td>
+          </tr>
+
+          <tr class="group"><td colspan="4">Блок 2. Магия Слова</td></tr>
+          <tr>
+            <td class="c-no">5</td>
+            <td>Искусство диалога с машиной</td>
+            <td class="c-h">1</td>
+            <td>Составлять промпты разных типов; анализировать результаты; формулировать запросы</td>
+          </tr>
+          <tr>
+            <td class="c-no">6</td>
+            <td>Нейросеть-соавтор</td>
+            <td class="c-h">1</td>
+            <td>Создавать текст с помощью ИИ; маркировать вклад ИИ; соблюдать академическую честность</td>
+          </tr>
+          <tr>
+            <td class="c-no">7</td>
+            <td>Цифровой наставник</td>
+            <td class="c-h">1</td>
+            <td>Использовать ИИ как тьютора; просить объяснять «на пальцах»; сравнивать с учителем</td>
+          </tr>
+
+          <tr class="group"><td colspan="4">Блок 3. Визуальный Код</td></tr>
+          <tr>
+            <td class="c-no">8</td>
+            <td>Цифровой художник</td>
+            <td class="c-h">1</td>
+            <td>Генерировать изображения; подбирать стили; работать с отечественными ИИ-сервисами</td>
+          </tr>
+          <tr>
+            <td class="c-no">9</td>
+            <td>Лицензия на творчество</td>
+            <td class="c-h">1</td>
+            <td>Участвовать в дебатах об авторском праве; маркировать нейро-арт; анализировать кейсы</td>
+          </tr>
+          <tr>
+            <td class="c-no">10</td>
+            <td>Лицо в сети</td>
+            <td class="c-h">1</td>
+            <td>Распознавать дипфейки; защищать персональные данные; анализировать реальные кейсы мошенничества</td>
+          </tr>
+
+          <tr class="group"><td colspan="4">Блок 4. ИИ в Физическом Мире</td></tr>
+          <tr>
+            <td class="c-no">11–12</td>
+            <td>Умные устройства (Volvox EDU)</td>
+            <td class="c-h">2</td>
+            <td>Подключать сервопривод к Arduino (пин 9, 5V, GND); использовать библиотеку Servo.h; настраивать компьютерное зрение; связывать ИИ с физическим устройством</td>
+          </tr>
+          <tr>
+            <td class="c-no">13</td>
+            <td>Экология и ИИ</td>
+            <td class="c-h">1</td>
+            <td>Исследовать применение ИИ в экологии; работать в группе; представлять результаты</td>
+          </tr>
+
+          <tr class="group"><td colspan="4">Блок 5. Ответственное Будущее</td></tr>
+          <tr>
+            <td class="c-no">14</td>
+            <td>Проектная мастерская</td>
+            <td class="c-h">1</td>
+            <td>Проектировать ИИ-помощника; распределять роли в группе; планировать проект</td>
+          </tr>
+          <tr>
+            <td class="c-no">15</td>
+            <td>Онлайн-консультация</td>
+            <td class="c-h">2</td>
+            <td>Тестировать проект; получать обратную связь; корректировать решение</td>
+          </tr>
+          <tr>
+            <td class="c-no">16</td>
+            <td>Защита проектов и Кодекс</td>
+            <td class="c-h">1</td>
+            <td>Публично представлять проект; формулировать правила Кодекса; аргументировать позицию</td>
+          </tr>
+
+          <tr class="total">
+            <td class="c-no"></td>
+            <td>Итого</td>
+            <td class="c-h">17</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card">
+    <h2><span class="num">06</span>Учебно-методическое обеспечение</h2>
+
+    <div class="grid-2">
+      <div>
+        <h3>Для учителя</h3>
+        <ol class="num-list">
+          <li>Примерная рабочая программа курса внеурочной деятельности «Искусственный интеллект» (М., 2024).</li>
+          <li>Национальная стратегия развития ИИ до 2030 года.</li>
+          <li>«Декларация об ответственной разработке и использовании сервисов в сфере генеративного ИИ».</li>
+          <li>Методические материалы Volvox EDU (уроки по сервоприводам, Arduino).</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3>Для обучающихся</h3>
+        <ol class="num-list">
+          <li>Интерактивные задания в LMS (ЯКласс, Учи.ру, Сферум).</li>
+          <li>Отечественные ИИ-сервисы: GigaChat, YandexGPT, Kandinsky, Шедеврум.</li>
+          <li>Песочницы для безопасной работы с нейросетями.</li>
+          <li>Набор Volvox EDU (Arduino, сервоприводы, датчики).</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card">
+    <h2><span class="num">07</span>Материально-техническое обеспечение</h2>
+
+    <div class="grid-3">
+      <div class="panel">
+        <h4>Очные занятия</h4>
+        <ul class="dash">
+          <li>компьютерный класс с доступом в Интернет;</li>
+          <li>интерактивная доска / проектор;</li>
+          <li>набор Volvox EDU: Arduino Uno, сервоприводы, макетные платы, провода, внешний блок питания 5V;</li>
+          <li>веб-камеры для демонстрации компьютерного зрения.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h4>Дистанционные занятия</h4>
+        <ul class="dash">
+          <li>платформа для видеоконференций (Сферум, Яндекс.Телемост, Max);</li>
+          <li>LMS для размещения заданий;</li>
+          <li>облачные ИИ-сервисы с возрастными ограничениями;</li>
+          <li>средства обратной связи (чаты, формы).</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h4>Информационное обеспечение</h4>
+        <ul class="dash">
+          <li>официальные сайты ИИ-сервисов;</li>
+          <li>образовательные платформы (Stepik, Открытое образование);</li>
+          <li>ресурсы Роскомнадзора по цифровой грамотности.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="doc-footer">
+    <span>Курс внеурочной деятельности «Искусственный интеллект» · 5 блоков · 17 часов</span>
+    <span>Автор: Георгий Жавнерович</span>
+  </footer>
+
+</div>
+
+<!-- html2pdf.js для прямого сохранения в PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+(function () {
+  var button = document.getElementById('save-pdf');
+  var documentElement = document.getElementById('course-document');
+
+  if (!button || !documentElement) return;
+
+  button.addEventListener('click', function () {
+    var originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Готовим PDF…';
+
+    var options = {
+      margin: [10, 10, 10, 10],
+      filename: 'kurs_II_Georgiy_Zhavnerovich.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff'
+      },
+      jsPDF: {
+        unit: 'mm',
+        format: 'a4',
+        orientation: 'portrait'
+      },
+      pagebreak: {
+        mode: ['css', 'legacy']
+      },
+      ignoreElements: function (element) {
+        return element.classList && element.classList.contains('no-pdf');
+      }
+    };
+
+    function finish() {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+
+    if (window.html2pdf) {
+      window.html2pdf()
+        .set(options)
+        .from(documentElement)
+        .save()
+        .then(finish)
+        .catch(function () {
+          finish();
+          window.print();
+        });
+    } else {
+      finish();
+      window.print();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
