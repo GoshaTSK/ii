@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Георгий Жавнерович">
-<title>Искусственный интеллект — курс внеурочной деятельности: структура и содержание</title>
+<title>Искусственный интеллект — курс внеурочной деятельности: структура, содержание, уроки и методические материалы</title>
 
 <style>
   :root{
@@ -34,6 +34,29 @@
 
   .page{max-width:1060px;margin:0 auto;padding:30px 20px 64px}
 
+  code{
+    font-family:Consolas,"Courier New",monospace;
+    font-size:13px;
+    background:#f2f6fa;
+    padding:1px 5px;
+    border-radius:4px;
+    color:var(--primary-dark);
+  }
+
+  .code-block{
+    margin:12px 0;
+    padding:12px 16px;
+    background:#f2f6fa;
+    border:1px solid var(--line);
+    border-radius:8px;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:12.5px;
+    line-height:1.5;
+    overflow-x:auto;
+    white-space:pre;
+    color:var(--primary-dark);
+  }
+
   /* ── Кнопка PDF ──────────────────────────────── */
   .pdf-toolbar{
     position:fixed;
@@ -60,9 +83,9 @@
     transition:background .15s ease, transform .15s ease, opacity .15s ease;
   }
 
-  .pdf-btn:hover{background:var(--primary-dark); transform:translateY(-1px)}
+  .pdf-btn:hover{background:var(--primary-dark);transform:translateY(-1px)}
   .pdf-btn:active{transform:translateY(0)}
-  .pdf-btn:disabled{opacity:.65; cursor:wait; transform:none}
+  .pdf-btn:disabled{opacity:.65;cursor:wait;transform:none}
 
   /* ── Шапка документа ─────────────────────────── */
   .doc-header{
@@ -112,10 +135,7 @@
     color:var(--muted);
   }
 
-  .author strong{
-    color:var(--primary-dark);
-    font-weight:700;
-  }
+  .author strong{color:var(--primary-dark);font-weight:700}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 
@@ -289,6 +309,146 @@
     padding:16px 20px;
   }
 
+  /* ── Вкладки ─────────────────────────────────── */
+  .tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:0 0 18px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .tab-btn{
+    appearance:none;
+    border:1px solid transparent;
+    border-bottom:none;
+    background:transparent;
+    color:var(--muted);
+    font:inherit;
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.01em;
+    padding:10px 16px;
+    border-radius:8px 8px 0 0;
+    cursor:pointer;
+    position:relative;
+    top:1px;
+    transition:background .15s ease, color .15s ease;
+  }
+
+  .tab-btn:hover{color:var(--primary);background:#f4f7fa}
+
+  .tab-btn[aria-selected="true"]{
+    color:var(--primary);
+    background:#fff;
+    border-color:var(--line);
+    border-bottom-color:#fff;
+  }
+
+  .tab-btn:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  /* ── Карточки уроков ─────────────────────────── */
+  .lesson{
+    border:1px solid var(--line);
+    border-left:4px solid var(--primary);
+    border-radius:10px;
+    padding:18px 20px 18px 22px;
+    margin:0 0 14px;
+    background:#fff;
+  }
+
+  .lesson.dist{border-left-color:var(--accent)}
+  .lesson:last-child{margin-bottom:0}
+
+  .lesson-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:8px 12px;
+    margin-bottom:10px;
+  }
+
+  .lesson-title{
+    margin:0;
+    font-size:15.5px;
+    font-weight:700;
+    color:var(--primary-dark);
+    line-height:1.35;
+  }
+
+  .badge{
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:999px;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    white-space:nowrap;
+  }
+
+  .badge-offline{
+    background:#e8f0f8;
+    color:var(--primary);
+    border:1px solid #cfdeee;
+  }
+
+  .badge-dist{
+    background:#f6efe2;
+    color:#7a5d24;
+    border:1px solid #e4d5b8;
+  }
+
+  .badge-mixed{
+    background:#eef2f7;
+    color:var(--primary-dark);
+    border:1px solid var(--line);
+  }
+
+  .badge-method{
+    background:#eef2f7;
+    color:var(--primary-dark);
+    border:1px solid var(--line);
+  }
+
+  .lesson-sub{
+    margin:10px 0 6px;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--primary);
+  }
+
+  .lesson ul.dash li{margin-bottom:6px}
+
+  .time{
+    display:inline-block;
+    min-width:56px;
+    margin-right:8px;
+    font-size:12px;
+    font-weight:700;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .lesson .note{margin-top:10px}
+
+  .tab-note{
+    margin:0 0 16px;
+    padding:12px 16px;
+    background:#f6f8fa;
+    border:1px solid var(--line-soft);
+    border-radius:8px;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .tab-note strong{color:var(--primary-dark)}
+
   /* ── Подвал ──────────────────────────────────── */
   .doc-footer{
     margin-top:26px;
@@ -316,28 +476,131 @@
     table{font-size:13px}
     td,th{padding:9px 10px}
     .c-fmt{width:auto}
+    .lesson{padding:16px 14px 16px 16px}
   }
 
+  /* ── Печать / сохранение в PDF ───────────────── */
   @media print{
-    body{background:#fff;font-size:11pt}
-    .page{max-width:none;padding:0}
-
-    .doc-header,.card{
-      border:none;
-      box-shadow:none;
-      padding:0 0 10px;
-      margin-bottom:14px;
-      break-inside:avoid;
+    @page{
+      size: A4;
+      margin: 12mm;
     }
 
-    .doc-header::before{display:none}
-    h2{margin-top:14px}
-    tr{break-inside:avoid}
-    .table-wrap{overflow:visible;border-radius:0}
+    html, body{
+      background:#fff !important;
+      font-size:11pt;
+    }
 
+    .page{
+      max-width:none;
+      padding:0;
+      margin:0;
+    }
+
+    /* Скрываем интерфейс */
     .pdf-toolbar,
-    .no-pdf{
+    .no-pdf,
+    .tabs{
       display:none !important;
+    }
+
+    /* Показываем все вкладки */
+    .tab-panel{
+      display:block !important;
+    }
+
+    .tab-panel + .tab-panel{
+      margin-top:18px;
+    }
+
+    /* Убираем тени и рамки-карточки, чтобы не рвало страницы */
+    .doc-header,
+    .card{
+      border:none !important;
+      box-shadow:none !important;
+      padding:0 0 10px !important;
+      margin-bottom:14px !important;
+      background:#fff !important;
+    }
+
+    .doc-header::before{
+      display:none !important;
+    }
+
+    h2{
+      margin-top:14px;
+      break-after:avoid;
+      page-break-after:avoid;
+    }
+
+    h3, h4{
+      break-after:avoid;
+      page-break-after:avoid;
+    }
+
+    /* Не разрываем уроки, панели и строки таблиц */
+    .lesson,
+    .panel,
+    .tab-note,
+    .doc-header,
+    .card{
+      break-inside:avoid;
+      page-break-inside:avoid;
+    }
+
+    tr{
+      break-inside:avoid;
+      page-break-inside:avoid;
+    }
+
+    thead{
+      display:table-header-group;
+    }
+
+    /* Таблицы не должны обрезаться */
+    .table-wrap{
+      overflow:visible !important;
+      border:1px solid #dbe2ea !important;
+      border-radius:0 !important;
+    }
+
+    table{
+      width:100% !important;
+      border-collapse:collapse !important;
+    }
+
+    th{
+      background:#1c3f66 !important;
+      color:#fff !important;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    tr.group td,
+    tr.total td{
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    .badge,
+    .chip,
+    .time{
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    .code-block{
+      white-space:pre-wrap;
+      word-break:break-word;
+      border:1px solid #dbe2ea !important;
+      background:#f2f6fa !important;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
     }
   }
 </style>
@@ -346,7 +609,9 @@
 <body>
 
 <div class="pdf-toolbar no-pdf">
-  <button id="save-pdf" class="pdf-btn" type="button" aria-label="Сохранить документ в PDF">
+  <button id="save-pdf" class="pdf-btn" type="button"
+          title="Откроется диалог печати — выберите «Сохранить как PDF»"
+          aria-label="Сохранить документ в PDF">
     Сохранить в PDF
   </button>
 </div>
@@ -356,7 +621,7 @@
   <header class="doc-header">
     <p class="eyebrow">Программа курса внеурочной деятельности</p>
     <h1>Искусственный интеллект</h1>
-    <p class="subtitle">Структура и содержание курса: модульный принцип, пять тематических блоков, практика в «песочницах» нейросетей и проектная защита.</p>
+    <p class="subtitle">Структура, содержание, пошаговая карта уроков и полный методический материал: пять тематических блоков, практика в «песочницах» нейросетей, робототехника и проектная защита.</p>
     <p class="author">Автор: <strong>Георгий Жавнерович</strong></p>
 
     <div class="chips">
@@ -916,6 +1181,1346 @@
     </div>
   </section>
 
+  <!-- 8 -->
+  <section class="card">
+    <h2><span class="num">08</span>Уроки: пошаговая карта занятий</h2>
+
+    <p class="lead">Дистанционные модули построены по технологии «перевёрнутого класса»: учащиеся изучают теорию и выполняют интерактивные задания в LMS (Сферум, Учи.ру, ЯКласс) самостоятельно, а очное время посвящено практике, дискуссиям и проектам.</p>
+
+    <div class="tab-note">
+      <strong>Как читать вкладки:</strong> «Очные занятия» и «Дистанционные занятия» содержат пошаговую карту уроков. Вкладка «Методический материал курса» — полные сценарии всех 16 уроков: тексты для учителя, раздаточные материалы, квизы и интерактивы. Урок 16 — смешанный (дист./очно), он включён во вкладку «Очные занятия» с соответствующей пометкой.
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Разделы курса">
+      <button class="tab-btn" type="button" role="tab" id="tab-offline" aria-controls="panel-offline" aria-selected="true" data-tab="panel-offline">
+        Очные занятия
+      </button>
+      <button class="tab-btn" type="button" role="tab" id="tab-dist" aria-controls="panel-dist" aria-selected="false" data-tab="panel-dist">
+        Дистанционные занятия
+      </button>
+      <button class="tab-btn" type="button" role="tab" id="tab-method" aria-controls="panel-method" aria-selected="false" data-tab="panel-method">
+        Методический материал курса
+      </button>
+    </div>
+
+    <!-- Очные -->
+    <div class="tab-panel active" id="panel-offline" role="tabpanel" aria-labelledby="tab-offline">
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 1. ИИ: Машина или Разум? Разрушаем голливудские мифы</h3>
+          <span class="badge badge-offline">Очно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем</p>
+        <ul class="dash">
+          <li><span class="time">10 мин</span>Интерактив «Верю / Не верю». Учитель зачитывает факты об ИИ (из новостей и кино), ученики голосуют карточками.</li>
+          <li><span class="time">15 мин</span>Мини-лекция с разбором мифов (ИИ захватит мир, у ИИ есть чувства, ИИ всегда объективен). Сравнение человеческого мозга и нейросети.</li>
+          <li><span class="time">20 мин</span>Игра «Тест Тьюринга в классе». Учитель зачитывает тексты, ученики угадывают: написаны они человеком или нейросетью (GigaChat / YandexGPT).</li>
+          <li><span class="time">15 мин</span>Рефлексия. Формулируем главное правило: ИИ — это инструмент, а не личность.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 3. Анатомия нейросети: как машина учится на наших ошибках</h3>
+          <span class="badge badge-offline">Очно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем</p>
+        <ul class="dash">
+          <li><span class="time">10 мин</span>Визуализация. Как работает нейрон? (Входы, веса, активация).</li>
+          <li><span class="time">25 мин</span>Ролевая игра «Живая нейросеть». Класс делится на «входные данные», «скрытые слои» и «выход». Учитель подаёт «сигнал», ученики передают его, меняя значение в зависимости от «веса» (правила, которые задаёт учитель).</li>
+          <li><span class="time">15 мин</span>Разбор понятия «Датасет». Почему ИИ может ошибаться, если его учили на плохих данных?</li>
+          <li><span class="time">10 мин</span>Подведение итогов, переход к домашнему заданию.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 5. Искусство диалога с машиной: секреты промптов</h3>
+          <span class="badge badge-offline">Очно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем</p>
+        <ul class="dash">
+          <li><span class="time">10 мин</span>Формула идеального промпта: Роль + Контекст + Задача + Формат + Ограничения.</li>
+          <li><span class="time">30 мин</span>Практика в «песочнице» (GigaChat / YandexGPT).</li>
+          <li><strong>Задача 1:</strong> написать плохой промпт («Расскажи про космос») и хороший («Ты — астроном для детей 10 лет. Расскажи про чёрные дыры, используя метафоры, объём 200 слов»). Сравнить результаты.</li>
+          <li><strong>Задача 2:</strong> метод «цепочки мыслей» (Let’s think step by step).</li>
+          <li><span class="time">20 мин</span>Обсуждение. Почему ИИ иногда отвечает шаблонно и как это «взломать» с помощью уточняющих вопросов.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 7. Цифровой наставник: ИИ для учёбы, а не для лени</h3>
+          <span class="badge badge-offline">Очно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем</p>
+        <ul class="dash">
+          <li><span class="time">15 мин</span>Разбор промптов-шаблонов для учёбы: «Объясни мне как пятилетнему», «Составь план подготовки к экзамену», «Сделай квиз по этому тексту».</li>
+          <li><span class="time">30 мин</span>Практикум. Ученики берут сложную тему из школьной программы (например, закон Ома или синтаксический разбор) и «прогоняют» её через ИИ, создавая себе персонального тьютора.</li>
+          <li><span class="time">15 мин</span>Дискуссия. Может ли ИИ заменить учителя? Чему мы учимся у учителя, а чему у машины?</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 9. Лицензия на творчество: кому принадлежит нейро-арт?</h3>
+          <span class="badge badge-offline">Очно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем</p>
+        <ul class="dash">
+          <li><span class="time">15 мин</span>Краткий ликбез по авторскому праву. Можно ли продавать картинки из ИИ? Кому принадлежат права?</li>
+          <li><span class="time">30 мин</span>Дебаты / ролевая игра. Класс делится на 3 группы: «Художники», «IT-корпорации», «Потребители». Разбирается реальный кейс (например, использование стиля живого художника для обучения нейросети без его согласия).</li>
+          <li><span class="time">15 мин</span>Выработка правила класса: как правильно маркировать нейро-арт в школьных презентациях и соцсетях.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Уроки 11–12. Умные устройства: ИИ + Volvox EDU (сервоприводы)</h3>
+          <span class="badge badge-offline">Очно · 2 ч</span>
+        </div>
+
+        <p class="lead"><strong>Оборудование:</strong> наборы Volvox EDU (Arduino, сервоприводы, веб-камера, ПК).</p>
+
+        <p class="lesson-sub">Час 1. Железо и код</p>
+        <ul class="dash">
+          <li>Подключаем сервопривод: сигнальный провод к пину 9, питание к внешнему блоку 5V (важно!), земля к GND.</li>
+          <li>Пишем код в Arduino IDE: подключаем библиотеку <code>#include &lt;Servo.h&gt;</code>, создаём объект <code>Servo myservo;</code>.</li>
+          <li>Учимся управлять углом: <code>myservo.write(0);</code>, <code>myservo.write(90);</code>, <code>myservo.write(180);</code>.</li>
+        </ul>
+
+        <p class="lesson-sub">Час 2. Связка ИИ и физики</p>
+        <ul class="dash">
+          <li>Настраиваем простое компьютерное зрение (например, через веб-интерфейс Teachable Machine или готовый скрипт, который распознаёт на камере определённый объект — например, красный мяч или жест руки).</li>
+          <li>Интеграция: пишем логику: если ИИ (камера) видит объект «А» → отправляем сигнал на COM-порт → Arduino считывает сигнал → сервопривод поворачивается на 90 градусов (например, открывает «шлагбаум» или сортирует предмет).</li>
+          <li>Тестирование связки в парах.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 14. Проектная мастерская: ИИ-помощник для школы</h3>
+          <span class="badge badge-offline">Очно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем</p>
+        <ul class="dash">
+          <li><span class="time">10 мин</span>Генерация идей. Как ИИ может решить проблему школы? (Примеры: бот-навигатор, ИИ-помощник для столовой, система распознавания мусора, тьютор по математике).</li>
+          <li><span class="time">35 мин</span>Работа в мини-группах (3–4 человека). Заполнение проектного канваса: Проблема → Решение (какой ИИ используем) → Целевая аудитория → Этические риски.</li>
+          <li><span class="time">15 мин</span>Питчинг идей. Каждая группа за 1 минуту презентует концепт. Выбор темы для финальной доработки.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 16. Защита проектов и «Кодекс ответственного пользователя ИИ»</h3>
+          <span class="badge badge-mixed">Дист./Очно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем</p>
+        <ul class="dash">
+          <li><span class="time">30 мин</span>Финальная защита проектов (презентации по 3–4 минуты). Голосование за самый полезный, самый этичный и самый креативный проект.</li>
+          <li><span class="time">20 мин</span>Коллективное создание «Кодекса ответственного пользователя ИИ» класса/школы. Ученики сами формулируют 5–7 главных правил (например: «Я всегда проверяю факты», «Я не использую ИИ для буллинга», «Я указываю авторство»).</li>
+          <li><span class="time">10 мин</span>Торжественное подписание Кодекса (цифровое или на ватмане), рефлексия курса, вручение сертификатов/бейджей.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Дистанционные -->
+    <div class="tab-panel" id="panel-dist" role="tabpanel" aria-labelledby="tab-dist">
+
+      <div class="lesson dist">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 2. Охота на фейки: отличаем правду от вымысла</h3>
+          <span class="badge badge-dist">Дистанционно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем в LMS</p>
+        <ul class="dash">
+          <li>Ученики проходят интерактивный модуль по фактчекингу.</li>
+          <li><strong>Практика:</strong> ученикам даются 3 текста с «галлюцинациями» нейросети (например, ИИ выдумал несуществующую историческую битву или книгу). Задача — найти ошибку, проверить её через поисковики и прикрепить скриншот опровержения.</li>
+          <li><strong>Тест:</strong> проверка знаний о том, как ИИ генерирует ошибки (отсутствие критического мышления у машины).</li>
+        </ul>
+      </div>
+
+      <div class="lesson dist">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 4. Data-детективы: ищем «предвзятость» в датасетах</h3>
+          <span class="badge badge-dist">Дистанционно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем в LMS / Google Таблицах</p>
+        <ul class="dash">
+          <li>Ученикам выдаётся готовый датасет (например, «Зарплаты сотрудников» или «Кадры в IT»).</li>
+          <li><strong>Задание:</strong> с помощью фильтров и сводных таблиц найти «предвзятость» (bias). Пример: ИИ отказывает в кредите людям из определённого района, потому что в датасете исторически мало одобренных заявок от них.</li>
+          <li><strong>Результат:</strong> загрузка скриншота графика и короткий вывод (1–2 предложения) о том, как исправить датасет, чтобы ИИ был справедливым.</li>
+        </ul>
+      </div>
+
+      <div class="lesson dist">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 6. Нейросеть-соавтор: пишем, не нарушая правил</h3>
+          <span class="badge badge-dist">Дистанционно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем в LMS</p>
+        <ul class="dash">
+          <li><strong>Теория:</strong> что такое академическая честность? Где грань между помощью ИИ и плагиатом?</li>
+          <li><strong>Практика:</strong> ученики генерируют с помощью ИИ короткий рассказ или эссе на заданную тему.</li>
+          <li><strong>Задание:</strong> отредактировать текст ИИ, добавить «человеческие» эмоции, личные примеры и обязательно указать в сноске, какой именно промпт использовался и какой процент текста сгенерирован машиной.</li>
+        </ul>
+      </div>
+
+      <div class="lesson dist">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 8. Цифровой художник: от запроса до шедевра</h3>
+          <span class="badge badge-dist">Дистанционно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем в LMS / Kandinsky / Шедеврум</p>
+        <ul class="dash">
+          <li>Изучение параметров генерации: стиль, освещение, ракурс, соотношение сторон.</li>
+          <li><strong>Практика:</strong> создать серию из 3 изображений на тему «Город будущего», меняя только стилистику (киберпанк, акварель, 3D-рендер).</li>
+          <li><strong>Задание:</strong> прикрепить лучший результат и написать промпт, который к нему привёл.</li>
+        </ul>
+      </div>
+
+      <div class="lesson dist">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 10. Лицо в сети: дипфейки и цифровая безопасность</h3>
+          <span class="badge badge-dist">Дистанционно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем в LMS</p>
+        <ul class="dash">
+          <li>Изучение технологии дипфейков (видео- и аудио-клоны).</li>
+          <li><strong>Кейс-стади:</strong> разбор реальных случаев мошенничества (звонки «от родственников» с подменой голоса).</li>
+          <li><strong>Практика:</strong> чек-лист «Как защитить себя». Ученики должны настроить приватность в своих соцсетях и придумать «кодовое слово» для семьи, чтобы проверять друг друга при странных звонках.</li>
+        </ul>
+      </div>
+
+      <div class="lesson dist">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 13. Экология и ИИ: алгоритмы, спасающие планету</h3>
+          <span class="badge badge-dist">Дистанционно · 1 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем в LMS</p>
+        <ul class="dash">
+          <li>Изучение кейсов: как ИИ оптимизирует расход электроэнергии в умных городах, отслеживает вырубку лесов по спутниковым снимкам, сортирует мусор на заводах с помощью компьютерного зрения.</li>
+          <li><strong>Мини-проект:</strong> придумать концепт ИИ-устройства для экологии в своей школе или районе (описание идеи + схема работы).</li>
+        </ul>
+      </div>
+
+      <div class="lesson dist">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 15. Онлайн-консультация: тестирование идей</h3>
+          <span class="badge badge-dist">Дистанционно · 2 ч</span>
+        </div>
+
+        <p class="lesson-sub">Что делаем: асинхронно + синхронно</p>
+        <ul class="dash">
+          <li><strong>1 час (асинхронно):</strong> группы дорабатывают свои проекты. Создают прототип (это может быть нарисованный интерфейс бота, схема робота или набор промптов для ИИ-тьютора).</li>
+          <li><strong>1 час (синхронно / в чате):</strong> «Перекрёстная проверка». Группы обмениваются проектами и выступают в роли «злых критиков» (Red Teaming). Они ищут уязвимости: а вдруг ИИ начнёт грубить? А вдруг утекут данные? А как это экологично?</li>
+          <li><strong>Результат:</strong> группы получают фидбэк и вносят правки в финальную презентацию.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Методический материал -->
+    <div class="tab-panel" id="panel-method" role="tabpanel" aria-labelledby="tab-method">
+
+      <p class="lead">Полный методический материал курса «Искусственный интеллект»: готовые сценарии всех 16 уроков с текстами для учителя, раздаточными материалами, квизами и интерактивами. Материал можно сразу использовать на занятии.</p>
+
+      <!-- Блок 1 -->
+      <h3>Блок 1. ИИ: Друг, Враг или Инструмент?</h3>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 1. ИИ: Машина или Разум? Разрушаем голливудские мифы</h3>
+          <span class="badge badge-method">Очно · 45 мин · 5–11 класс</span>
+        </div>
+
+        <p class="lesson-sub">План урока</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th><th>Действие</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Оргмомент + «Верю / Не верю»</td><td>10 мин</td><td>Интерактив с карточками</td></tr>
+              <tr><td>2. Мини-лекция «Мифы об ИИ»</td><td>15 мин</td><td>Разбор 5 мифов</td></tr>
+              <tr><td>3. Игра «Тест Тьюринга в классе»</td><td>12 мин</td><td>Угадай, кто написал</td></tr>
+              <tr><td>4. Рефлексия</td><td>8 мин</td><td>Выводы + домашка</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Текст мини-лекции (для учителя)</p>
+        <p>Учитель: Ребята, сегодня мы начинаем курс об искусственном интеллекте. И начнём с главного вопроса: ИИ — это машина или разум?</p>
+        <p>В фильмах мы видим роботов, которые чувствуют, любят, предают. В реальности всё иначе. Давайте разберём 5 главных мифов.</p>
+
+        <p><strong>Миф 1. «ИИ захватит мир»</strong></p>
+        <p>Правда: ИИ — это программа. У неё нет желаний, сознания, воли. Она делает то, что заложено в коде и данных. Как молоток не может сам решить забить гвоздь.</p>
+
+        <p><strong>Миф 2. «ИИ понимает, что говорит»</strong></p>
+        <p>Правда: ИИ не «понимает». Он видит закономерности в словах. Когда вы пишете «Привет», ИИ не радуется — он просто знает, что после «Привет» часто идёт ответное приветствие.</p>
+
+        <p><strong>Миф 3. «ИИ всегда объективен»</strong></p>
+        <p>Правда: ИИ учится на данных, которые создали люди. Если в данных есть предвзятость — ИИ её повторит. Об этом поговорим на 4 уроке.</p>
+
+        <p><strong>Миф 4. «ИИ заменит всех людей»</strong></p>
+        <p>Правда: ИИ заменяет рутинные задачи, а не профессии. Врач не исчезнет — но врач, использующий ИИ, заменит врача, который его не использует.</p>
+
+        <p><strong>Миф 5. «У ИИ есть чувства»</strong></p>
+        <p>Правда: ИИ может имитировать эмоции в тексте. Но за этим нет переживаний. Это как актёр на сцене — играет грусть, но в жизни может смеяться.</p>
+
+        <p class="lesson-sub">Интерактив 1. «Верю / Не верю»</p>
+        <p>Материалы: 2 карточки на каждого ученика — «Верю» и «Не верю».</p>
+        <p>Правила: Учитель зачитывает утверждение, ученики поднимают карточку.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Утверждение</th><th>Ответ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>ИИ может написать стихотворение за 10 секунд</td><td>Верю</td></tr>
+              <tr><td class="c-no">2</td><td>ИИ понимает смысл стихотворения</td><td>Не верю</td></tr>
+              <tr><td class="c-no">3</td><td>ИИ может ошибиться и выдумать факт</td><td>Верю</td></tr>
+              <tr><td class="c-no">4</td><td>ИИ когда-нибудь влюбится</td><td>Не верю</td></tr>
+              <tr><td class="c-no">5</td><td>ИИ уже сейчас помогает врачам ставить диагнозы</td><td>Верю</td></tr>
+              <tr><td class="c-no">6</td><td>ИИ может сам решить стать злодеем</td><td>Не верю</td></tr>
+              <tr><td class="c-no">7</td><td>GigaChat и YandexGPT — это российские ИИ</td><td>Верю</td></tr>
+              <tr><td class="c-no">8</td><td>ИИ видит мир так же, как человек</td><td>Не верю</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Интерактив 2. «Тест Тьюринга в классе»</p>
+        <p>Подготовка: Учитель заранее готовит 4 коротких текста (по 100–150 слов) на тему «Мой идеальный выходной»:</p>
+        <ul class="dash">
+          <li>2 текста написал учитель сам;</li>
+          <li>2 текста сгенерировал в GigaChat с промптом: «Напиши короткий текст школьника 13 лет про идеальный выходной, живо и с эмоциями».</li>
+        </ul>
+        <p>Ход игры:</p>
+        <ul class="dash">
+          <li>Тексты распечатаны или выведены на экран под номерами 1–4.</li>
+          <li>Ученики в тетрадях пишут: «№1 — человек / ИИ» и т.д.</li>
+          <li>Открываем авторство. Считаем, кто угадал больше.</li>
+        </ul>
+        <p>Обсуждение:</p>
+        <ul class="dash">
+          <li>По каким признакам вы отличили ИИ? (шаблонные фразы, слишком «правильно», нет личных деталей)</li>
+          <li>Можно ли обмануть тест Тьюринга? (да, если хорошо отредактировать)</li>
+        </ul>
+
+        <p class="lesson-sub">Рефлексия. Главное правило урока</p>
+        <p>Учитель записывает на доске и ученики переписывают:</p>
+        <p><strong>ИИ — это инструмент, а не личность.</strong><br>Он помогает, но не думает за нас.</p>
+
+        <p class="lesson-sub">Домашнее задание</p>
+        <p>Найти в новостях или соцсетях 3 примера, где про ИИ написано неправдиво. Принести на следующий урок.</p>
+
+        <p class="lesson-sub">Квиз «Проверь себя» (5 вопросов)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Вопрос</th><th>Варианты</th><th>Ответ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>Что такое ИИ в реальности?</td><td>а) Разумное существо; б) Программа, работающая с данными; в) Космический корабль</td><td>б</td></tr>
+              <tr><td class="c-no">2</td><td>Откуда ИИ «знает» ответы?</td><td>а) Из книг; б) Из данных, на которых обучался; в) От инопланетян</td><td>б</td></tr>
+              <tr><td class="c-no">3</td><td>Может ли ИИ ошибаться?</td><td>а) Никогда; б) Да, особенно если данные плохие; в) Только по понедельникам</td><td>б</td></tr>
+              <tr><td class="c-no">4</td><td>Кто такой тест Тьюринга придумал?</td><td>а) Илон Маск; б) Алан Тьюринг; в) Павел Дуров</td><td>б</td></tr>
+              <tr><td class="c-no">5</td><td>Какой из сервисов — российский ИИ?</td><td>а) ChatGPT; б) GigaChat; в) Siri</td><td>б</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 2. Охота на фейки: отличаем правду от вымысла</h3>
+          <span class="badge badge-method">Дистанционно · LMS · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">Структура дистанта</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th><th>Формат</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Видео-лекция (запись учителя 5–7 мин)</td><td>7 мин</td><td>Видео в LMS</td></tr>
+              <tr><td>2. Интерактивный модуль «Фактчек»</td><td>15 мин</td><td>Задания в LMS</td></tr>
+              <tr><td>3. Практика «Найди галлюцинацию»</td><td>15 мин</td><td>Работа с ИИ</td></tr>
+              <tr><td>4. Тест + рефлексия</td><td>8 мин</td><td>Квиз в LMS</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Текст для видео-лекции (сценарий записи)</p>
+        <p>Привет, исследователи! Сегодня мы — детективы. Наша задача — отличить правду от вымысла в мире ИИ.</p>
+        <p>Что такое «галлюцинация ИИ»? Это когда нейросеть уверенно рассказывает то, чего не было. Например, выдумывает книгу, которой не существует, или битву, которой не было.</p>
+        <p>Почему это происходит? ИИ не «знает» факты — он предсказывает, какое слово вероятнее всего идёт следующим. Иногда эта вероятность приводит к выдумке.</p>
+        <p>Правило фактчекера:</p>
+        <ul class="dash">
+          <li>Не верь ИИ на слово.</li>
+          <li>Проверяй факты в надёжных источниках (учебник, энциклопедия, официальный сайт).</li>
+          <li>Смотри на дату — информация устаревает.</li>
+          <li>Ищи первоисточник.</li>
+        </ul>
+        <p>А теперь — практика!</p>
+
+        <p class="lesson-sub">Практика «Найди галлюцинацию»</p>
+        <p>Задание в LMS: Ученику даются 3 текста, сгенерированных в GigaChat с намеренными «галлюцинациями».</p>
+
+        <p><strong>Текст 1 (с ошибкой)</strong></p>
+        <p>«В 1812 году произошла Великая Крымская битва под Москвой, где Кутузов применил первое в истории танковое сражение. Благодаря этому Наполеон отступил уже в сентябре.»</p>
+        <p>Вопрос: Найди 3 исторические ошибки.</p>
+        <p>Ответ:</p>
+        <ul class="dash">
+          <li>Крымская война была в 1853–1856, не в 1812;</li>
+          <li>Танков в 1812 не существовало (первый танк — 1916);</li>
+          <li>Наполеон отступил из Москвы в октябре, а битва под Москвой — это Бородинское сражение.</li>
+        </ul>
+
+        <p><strong>Текст 2 (с ошибкой)</strong></p>
+        <p>«Александр Сергеевич Пушкин написал знаменитый роман "Братья Карамазовы" в 1835 году. За это произведение он получил Нобелевскую премию по литературе.»</p>
+        <p>Вопрос: Найди 3 ошибки.</p>
+        <p>Ответ:</p>
+        <ul class="dash">
+          <li>«Братья Карамазовы» написал Достоевский;</li>
+          <li>Нобелевской премии в 1835 не было (учреждена в 1901);</li>
+          <li>Пушкин не получал Нобелевку.</li>
+        </ul>
+
+        <p><strong>Текст 3 (с ошибкой)</strong></p>
+        <p>«Озеро Байкал — самое мелкое озеро в мире. Его глубина всего 50 метров. Оно находится в Европе и впадает в Тихий океан.»</p>
+        <p>Вопрос: Найди 3 ошибки.</p>
+        <p>Ответ:</p>
+        <ul class="dash">
+          <li>Байкал — самое глубокое (1642 м);</li>
+          <li>Находится в Азии (Сибирь);</li>
+          <li>Из Байкала вытекает река Ангара, не впадает в океан напрямую.</li>
+        </ul>
+
+        <p class="lesson-sub">Задание со скриншотом</p>
+        <p>Инструкция ученику:</p>
+        <ul class="dash">
+          <li>Зайди в GigaChat или YandexGPT.</li>
+          <li>Задай вопрос: «Расскажи про несуществующее историческое событие 19 века» (или любой другой).</li>
+          <li>Сделай скриншот ответа ИИ.</li>
+          <li>Найди в интернете опровержение — тоже скриншот.</li>
+          <li>Загрузи оба скриншота в LMS + напиши 1 предложение, в чём ошибка.</li>
+        </ul>
+
+        <p class="lesson-sub">Финальный квиз (7 вопросов)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Вопрос</th><th>Ответ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>Что такое «галлюцинация ИИ»?</td><td>Когда ИИ выдумывает факты</td></tr>
+              <tr><td class="c-no">2</td><td>Можно ли верить ИИ без проверки?</td><td>Нет, никогда</td></tr>
+              <tr><td class="c-no">3</td><td>Какой источник надёжнее?</td><td>а) Пост в TikTok; б) Учебник / энциклопедия; в) Комментарий в чате — б</td></tr>
+              <tr><td class="c-no">4</td><td>Кто такой фактчекер?</td><td>Человек, проверяющий правдивость информации</td></tr>
+              <tr><td class="c-no">5</td><td>Почему ИИ ошибается?</td><td>Потому что предсказывает слова, а не «знает» факты</td></tr>
+              <tr><td class="c-no">6</td><td>Что делать, если сомневаешься в факте?</td><td>Проверить в нескольких источниках</td></tr>
+              <tr><td class="c-no">7</td><td>Какое правило главное?</td><td>Не верь на слово — проверяй</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 3. Анатомия нейросети: как машина учится на наших ошибках</h3>
+          <span class="badge badge-method">Очно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">План урока</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th><th>Действие</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Визуализация «Что такое нейрон»</td><td>10 мин</td><td>Схема + аналогия</td></tr>
+              <tr><td>2. Ролевая игра «Живая нейросеть»</td><td>25 мин</td><td>Класс = нейросеть</td></tr>
+              <tr><td>3. Разбор «Датасет»</td><td>7 мин</td><td>Почему ИИ ошибается</td></tr>
+              <tr><td>4. Рефлексия</td><td>3 мин</td><td>Вывод</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Мини-лекция «Нейрон простыми словами»</p>
+        <p>Представьте, что нейрон — это ученик, который голосует.</p>
+        <p>У него есть несколько входов — мнений друзей. Каждое мнение имеет свой вес — насколько ученик ему доверяет.</p>
+        <p>Нейрон складывает все мнения с учётом весов. Если сумма больше порога — нейрон «активируется» (говорит «ДА»). Если меньше — «НЕТ».</p>
+        <p>Нейросеть — это миллионы таких «учеников», соединённых в слои.</p>
+        <p>Схема на доске:</p>
+        <div class="code-block">Вход 1 (вес 0.5) ─┐
+Вход 2 (вес 0.3) ─┼─▶ [ НЕЙРОН ] ─▶ Выход (ДА/НЕТ)
+Вход 3 (вес 0.2) ─┘</div>
+
+        <p class="lesson-sub">Ролевая игра «Живая нейросеть»</p>
+        <p>Подготовка: Класс делится на 3 группы:</p>
+        <ul class="dash">
+          <li>«Входные данные» (5 человек) — получают карточки с числами (1 или 0);</li>
+          <li>«Скрытый слой» (5 человек) — у каждого свой «вес» (на карточке);</li>
+          <li>«Выход» (1 человек) — суммирует и принимает решение.</li>
+        </ul>
+        <p>Сценарий: Задача — «Определить, яблоко это или апельсин» по 3 признакам:</p>
+        <ul class="dash">
+          <li>Цвет (1 = красный/оранжевый, 0 = зелёный);</li>
+          <li>Размер (1 = большой, 0 = маленький);</li>
+          <li>Форма (1 = круглая, 0 = вытянутая).</li>
+        </ul>
+        <p>Правила:</p>
+        <ul class="dash">
+          <li>«Входы» показывают свои числа.</li>
+          <li>«Скрытый слой» умножает число входа на свой вес и передаёт дальше.</li>
+          <li>«Выход» суммирует. Если сумма &gt; 1.5 — «яблоко», иначе — «апельсин».</li>
+        </ul>
+        <p>Пример:</p>
+        <ul class="dash">
+          <li>Входы: цвет=1, размер=1, форма=1;</li>
+          <li>Веса: 0.5, 0.6, 0.4;</li>
+          <li>Сумма: 0.5 + 0.6 + 0.4 = 1.5 → «яблоко».</li>
+        </ul>
+        <p>Обсуждение:</p>
+        <ul class="dash">
+          <li>Что будет, если веса неправильные? (ИИ начнёт ошибаться)</li>
+          <li>Как ИИ «учится»? (Меняет веса, пока не перестанет ошибаться)</li>
+        </ul>
+
+        <p class="lesson-sub">Разбор «Датасет»</p>
+        <p>Определение: Датасет — это набор данных, на которых учится ИИ.</p>
+        <p>Аналогия: Если ИИ — ученик, то датасет — его учебник. Если в учебнике ошибки — ученик выучит ошибки.</p>
+        <p>Пример: Обучали ИИ распознавать врачей по фото. В датасете все врачи были в белых халатах. ИИ решил, что белый халат = врач. Когда пришёл врач в синей форме — ИИ его не узнал.</p>
+
+        <p class="lesson-sub">Квиз (5 вопросов)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Вопрос</th><th>Ответ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>Что такое нейрон?</td><td>Простейший элемент нейросети, принимающий решение</td></tr>
+              <tr><td class="c-no">2</td><td>Что такое «вес» нейрона?</td><td>Важность конкретного входа</td></tr>
+              <tr><td class="c-no">3</td><td>Что такое датасет?</td><td>Набор данных для обучения ИИ</td></tr>
+              <tr><td class="c-no">4</td><td>Как ИИ учится?</td><td>Меняет веса, чтобы меньше ошибаться</td></tr>
+              <tr><td class="c-no">5</td><td>Почему ИИ ошибается?</td><td>Если датасет плохой или маленький</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 4. Data-детективы: ищем «предвзятость» в датасетах</h3>
+          <span class="badge badge-method">Дистанционно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">Структура</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Видео-лекция о предвзятости</td><td>7 мин</td></tr>
+              <tr><td>2. Работа с Google Таблицей</td><td>20 мин</td></tr>
+              <tr><td>3. Загрузка результатов</td><td>10 мин</td></tr>
+              <tr><td>4. Квиз + рефлексия</td><td>8 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Текст лекции</p>
+        <p>Предвзятость (bias) — это перекос в данных, из-за которого ИИ принимает несправедливые решения.</p>
+        <p>Реальный кейс: В США ИИ для найма сотрудников отвергал резюме женщин. Почему? Его учили на резюме за 10 лет, а в IT исторически больше мужчин. ИИ решил: «мужчина = хороший кандидат».</p>
+        <p>Ваша задача сегодня — найти предвзятость в датасете и предложить решение.</p>
+
+        <p class="lesson-sub">Практика в Google Таблицах</p>
+        <p>Учитель заранее создаёт таблицу (ссылка в LMS) «Зарплаты в компании N»:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">ID</th><th>Пол</th><th>Возраст</th><th>Образование</th><th>Опыт (лет)</th><th>Зарплата</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>М</td><td>30</td><td>Высшее</td><td>5</td><td>120 000</td></tr>
+              <tr><td class="c-no">2</td><td>М</td><td>35</td><td>Высшее</td><td>8</td><td>150 000</td></tr>
+              <tr><td class="c-no">3</td><td>Ж</td><td>28</td><td>Высшее</td><td>4</td><td>80 000</td></tr>
+              <tr><td class="c-no">4</td><td>М</td><td>40</td><td>Высшее</td><td>12</td><td>180 000</td></tr>
+              <tr><td class="c-no">5</td><td>Ж</td><td>32</td><td>Высшее</td><td>6</td><td>90 000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Всего 30 строк, где мужчины в среднем получают на 30–40% больше при том же опыте.</p>
+
+        <p class="lesson-sub">Задание ученика</p>
+        <ul class="dash">
+          <li><strong>Шаг 1.</strong> Открой таблицу по ссылке.</li>
+          <li><strong>Шаг 2.</strong> С помощью фильтра/сортировки ответь: какова средняя зарплата мужчин? Какова средняя зарплата женщин? Есть ли разница при одинаковом опыте?</li>
+          <li><strong>Шаг 3.</strong> Сделай скриншот сводной таблицы или графика.</li>
+          <li><strong>Шаг 4.</strong> Напиши 2–3 предложения: в чём предвзятость? Как исправить датасет, чтобы ИИ был справедливым?</li>
+        </ul>
+        <p>Пример ответа: «Предвзятость: женщины с тем же опытом получают меньше. Решение: выровнять зарплаты в датасете или добавить больше данных о женщинах-специалистах.»</p>
+
+        <p class="lesson-sub">Квиз (5 вопросов)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Вопрос</th><th>Ответ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>Что такое предвзятость?</td><td>Перекос в данных</td></tr>
+              <tr><td class="c-no">2</td><td>Откуда она берётся?</td><td>Из данных, которые создали люди</td></tr>
+              <tr><td class="c-no">3</td><td>Может ли ИИ быть справедливым?</td><td>Только если датасет справедливый</td></tr>
+              <tr><td class="c-no">4</td><td>Как найти предвзятость?</td><td>Анализировать данные, строить графики</td></tr>
+              <tr><td class="c-no">5</td><td>Кто отвечает за этику ИИ?</td><td>Разработчики и пользователи</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Блок 2 -->
+      <h3>Блок 2. Магия Слова: Промпт-инжиниринг</h3>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 5. Искусство диалога с машиной: секреты промптов</h3>
+          <span class="badge badge-method">Очно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">План</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Формула идеального промпта</td><td>10 мин</td></tr>
+              <tr><td>2. Практика в «песочнице»</td><td>25 мин</td></tr>
+              <tr><td>3. Обсуждение результатов</td><td>10 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Мини-лекция «Формула промпта»</p>
+        <p>Формула на доске: <strong>Р + К + З + Ф + О = Идеальный промпт</strong></p>
+        <ul class="dash">
+          <li>Р — Роль («Ты — астроном для детей»);</li>
+          <li>К — Контекст («Ученик 5 класса готовит доклад»);</li>
+          <li>З — Задача («Расскажи про чёрные дыры»);</li>
+          <li>Ф — Формат («Объём 200 слов, с метафорами»);</li>
+          <li>О — Ограничения («Без сложных терминов»).</li>
+        </ul>
+
+        <p class="lesson-sub">Практика «Плохой vs Хороший промпт»</p>
+        <p>Задание 1. Откройте GigaChat / YandexGPT.</p>
+        <p>Попытка 1 — плохой промпт: «Расскажи про космос». Запишите ответ ИИ (2–3 предложения из ответа).</p>
+        <p>Попытка 2 — хороший промпт: «Ты — астроном, который объясняет детям 10 лет. Расскажи про чёрные дыры, используя метафоры. Объём — 200 слов. Без сложных терминов». Запишите ответ ИИ.</p>
+        <p>Сравните в таблице:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Критерий</th><th>Плохой промпт</th><th>Хороший промпт</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Конкретность</td><td></td><td></td></tr>
+              <tr><td>Интересность</td><td></td><td></td></tr>
+              <tr><td>Понятность</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Метод «Цепочка мыслей»</p>
+        <p>Секретный приём: добавьте в промпт фразу «Давай рассуждать пошагово».</p>
+        <p>Пример задачи: «В классе 30 учеников. 60% — девочки. Сколько мальчиков? Давай рассуждай пошагово».</p>
+        <p>ИИ даст подробное решение, а не просто ответ.</p>
+
+        <p class="lesson-sub">Квиз (5 вопросов)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Вопрос</th><th>Ответ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>Что такое промпт?</td><td>Запрос к ИИ</td></tr>
+              <tr><td class="c-no">2</td><td>Из чего состоит хороший промпт?</td><td>Роль + Контекст + Задача + Формат + Ограничения</td></tr>
+              <tr><td class="c-no">3</td><td>Зачем задавать роль?</td><td>Чтобы ИИ говорил нужным тоном</td></tr>
+              <tr><td class="c-no">4</td><td>Что такое «цепочка мыслей»?</td><td>Просьба рассуждать пошагово</td></tr>
+              <tr><td class="c-no">5</td><td>Почему плохой промпт даёт плохой ответ?</td><td>ИИ не знает, что именно вам нужно</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 6. Нейросеть-соавтор: пишем, не нарушая правил</h3>
+          <span class="badge badge-method">Дистанционно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">Структура</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Лекция об академической честности</td><td>10 мин</td></tr>
+              <tr><td>2. Практика: соавторство с ИИ</td><td>20 мин</td></tr>
+              <tr><td>3. Маркировка вклада ИИ</td><td>10 мин</td></tr>
+              <tr><td>4. Квиз</td><td>5 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Текст лекции</p>
+        <p>Академическая честность — это когда ты честно показываешь, что сделал сам, а что — с помощью.</p>
+        <p>Можно ли использовать ИИ в учёбе?</p>
+        <ul class="dash">
+          <li>Да, как помощника (объяснить тему, проверить текст);</li>
+          <li>Нет, чтобы сдать чужую работу за свою.</li>
+        </ul>
+        <p>Правило: Если используешь ИИ — укажи это. Как в книге указывают соавтора.</p>
+
+        <p class="lesson-sub">Практика</p>
+        <p>Задание: Напиши короткий рассказ (150–200 слов) на тему «Один день из жизни моего кота».</p>
+        <ul class="dash">
+          <li><strong>Шаг 1.</strong> Напиши 2–3 предложения САМ.</li>
+          <li><strong>Шаг 2.</strong> Попроси ИИ продолжить: «Продолжи рассказ в том же стиле, 150 слов».</li>
+          <li><strong>Шаг 3.</strong> Отредактируй: добавь свои детали, эмоции, исправь «роботные» фразы.</li>
+          <li><strong>Шаг 4.</strong> В конце текста добавь сноску.</li>
+        </ul>
+        <p>Сноски:</p>
+        <ul class="dash">
+          <li>Авторский текст: ~30%;</li>
+          <li>Сгенерировано ИИ: ~50%;</li>
+          <li>Отредактировано мной: ~20%;</li>
+          <li>Промпт: «Продолжи рассказ про кота Барсика в шуточном стиле...».</li>
+        </ul>
+
+        <p class="lesson-sub">Квиз (5 вопросов)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Вопрос</th><th>Ответ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>Что такое академическая честность?</td><td>Честно указывать свой вклад и вклад ИИ</td></tr>
+              <tr><td class="c-no">2</td><td>Можно ли сдать текст ИИ как свой?</td><td>Нет, это плагиат</td></tr>
+              <tr><td class="c-no">3</td><td>Можно ли использовать ИИ как помощника?</td><td>Да</td></tr>
+              <tr><td class="c-no">4</td><td>Нужно ли указывать, что использовал ИИ?</td><td>Обязательно</td></tr>
+              <tr><td class="c-no">5</td><td>Что такое промпт-сноска?</td><td>Указание, какой запрос ты дал ИИ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 7. Цифровой наставник: ИИ для учёбы, а не для лени</h3>
+          <span class="badge badge-method">Очно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">План</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Промпты-шаблоны для учёбы</td><td>15 мин</td></tr>
+              <tr><td>2. Практика «Персональный тьютор»</td><td>20 мин</td></tr>
+              <tr><td>3. Дискуссия «ИИ vs Учитель»</td><td>10 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Шаблоны промптов (раздатка)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Шаблон</th><th>Когда использовать</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>«Объясни мне как пятилетнему: [тема]»</td><td>Когда тема сложная</td></tr>
+              <tr><td>«Составь план подготовки к контрольной по [тема] на 3 дня»</td><td>Перед контрольной</td></tr>
+              <tr><td>«Сделай квиз из 5 вопросов по [тема]»</td><td>Для самопроверки</td></tr>
+              <tr><td>«Проверь моё решение задачи: [текст]. Найди ошибки»</td><td>Проверка домашки</td></tr>
+              <tr><td>«Придумай 3 аналогии для [сложное понятие]»</td><td>Для запоминания</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Практика «Персональный тьютор»</p>
+        <p>Задание: Возьми сложную тему из школьной программы (закон Ома, причастный оборот, фотосинтез — на выбор).</p>
+        <p>Прогони её через 3 промпта:</p>
+        <ul class="dash">
+          <li>«Объясни как пятилетнему»;</li>
+          <li>«Сделай квиз из 5 вопросов»;</li>
+          <li>«Придумай 3 аналогии».</li>
+        </ul>
+        <p>Сохрани все 3 ответа в документе — это твой персональный учебный комплект.</p>
+
+        <p class="lesson-sub">Дискуссия</p>
+        <p>Вопросы для обсуждения:</p>
+        <ul class="dash">
+          <li>Может ли ИИ заменить учителя?</li>
+          <li>Чему мы учимся у учителя, а чему у ИИ?</li>
+          <li>В чём сила живого учителя? (эмоции, поддержка, индивидуальный подход)</li>
+          <li>В чём сила ИИ? (терпение, 24/7, бесконечные объяснения)</li>
+        </ul>
+        <p>Вывод: ИИ — помощник, а не замена.</p>
+      </div>
+
+      <!-- Блок 3 -->
+      <h3>Блок 3. Визуальный Код</h3>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 8. Цифровой художник: от запроса до шедевра</h3>
+          <span class="badge badge-method">Дистанционно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">Структура</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Видео-лекция о параметрах генерации</td><td>7 мин</td></tr>
+              <tr><td>2. Практика в Kandinsky / Шедеврум</td><td>25 мин</td></tr>
+              <tr><td>3. Загрузка результатов + промпт</td><td>8 мин</td></tr>
+              <tr><td>4. Квиз</td><td>5 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Текст лекции</p>
+        <p>Нейросеть для картинок работает так же, как текстовая: она угадывает пиксели по описанию.</p>
+        <p>Параметры, которые важны:</p>
+        <ul class="dash">
+          <li>Стиль: акварель, киберпанк, 3D-рендер, масло;</li>
+          <li>Освещение: закат, неон, студийное;</li>
+          <li>Ракурс: сверху, снизу, крупный план;</li>
+          <li>Соотношение сторон: 1:1, 16:9, 9:16;</li>
+          <li>Детали: «высокая детализация», «8K».</li>
+        </ul>
+
+        <p class="lesson-sub">Практика «Город будущего»</p>
+        <p>Задание: Создай 3 изображения на тему «Город будущего» в разных стилях.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Стиль</th><th>Промпт</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>Киберпанк</td><td>«Город будущего, киберпанк, неоновые вывески, летающие машины, дождь, высокая детализация, 16:9»</td></tr>
+              <tr><td class="c-no">2</td><td>Акварель</td><td>«Город будущего, акварель, мягкие тона, парящие сады, солнечный день»</td></tr>
+              <tr><td class="c-no">3</td><td>3D-рендер</td><td>«Город будущего, 3D-рендер, стеклянные башни, зелёные крыши, чистое небо, 8K»</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Результат: Загрузи лучшее изображение + напиши промпт, который к нему привёл.</p>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 9. Лицензия на творчество: кому принадлежит нейро-арт?</h3>
+          <span class="badge badge-method">Очно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">План</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Ликбез по авторскому праву</td><td>15 мин</td></tr>
+              <tr><td>2. Дебаты / ролевая игра</td><td>20 мин</td></tr>
+              <tr><td>3. Выработка «Правил класса»</td><td>10 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Мини-лекция</p>
+        <p>Кому принадлежит картинка из ИИ?</p>
+        <ul class="dash">
+          <li>В России и США — никому. Она в общественном достоянии.</li>
+          <li>Но если ты сильно редактируешь — твоя правка защищена.</li>
+          <li>А если ИИ учился на картинах живого художника? Это спорный вопрос. Сейчас идут суды.</li>
+        </ul>
+        <p>Правило хорошего тона: всегда указывай, что картинка сделана с помощью ИИ.</p>
+
+        <p class="lesson-sub">Дебаты «Кейс художника»</p>
+        <p>Кейс: Художник Иван создал уникальный стиль. IT-компания использовала его картины для обучения ИИ без разрешения. Теперь ИИ генерирует картинки «в стиле Ивана».</p>
+        <p>3 группы:</p>
+        <ul class="dash">
+          <li>Художники — защищают Ивана;</li>
+          <li>IT-корпорация — защищают компанию;</li>
+          <li>Потребители — за свободный доступ.</li>
+        </ul>
+        <p>Вопросы:</p>
+        <ul class="dash">
+          <li>Нарушены ли права Ивана?</li>
+          <li>Должна ли компания платить?</li>
+          <li>Как защитить художников в будущем?</li>
+        </ul>
+
+        <p class="lesson-sub">Правила класса (создаём вместе)</p>
+        <p>Ученики формулируют 5 правил. Пример:</p>
+        <ul class="dash">
+          <li>Я всегда указываю, что картинка сделана с ИИ.</li>
+          <li>Я не выдаю работу ИИ за свою.</li>
+          <li>Я не копирую стиль живого художника без разрешения.</li>
+          <li>Я проверяю, можно ли использовать картинку коммерчески.</li>
+          <li>Я уважаю труд настоящих художников.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 10. Лицо в сети: дипфейки и цифровая безопасность</h3>
+          <span class="badge badge-method">Дистанционно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">Структура</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Лекция о дипфейках</td><td>10 мин</td></tr>
+              <tr><td>2. Кейсы мошенничества</td><td>10 мин</td></tr>
+              <tr><td>3. Чек-лист «Защити себя»</td><td>15 мин</td></tr>
+              <tr><td>4. Квиз</td><td>10 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Текст лекции</p>
+        <p>Дипфейк — это поддельное видео/аудио, созданное ИИ. Лицо или голос одного человека «накладывают» на другого.</p>
+        <p>Где используют:</p>
+        <ul class="dash">
+          <li>Кино (омоложение актёров);</li>
+          <li>Мошенничество (звонки «от родственников»);</li>
+          <li>Фейковые новости.</li>
+        </ul>
+        <p>Как распознать:</p>
+        <ul class="dash">
+          <li>Неестественное моргание;</li>
+          <li>Размытые границы лица;</li>
+          <li>Странные уши, волосы;</li>
+          <li>Голос «роботный».</li>
+        </ul>
+
+        <p class="lesson-sub">Кейс «Звонок от мамы»</p>
+        <p>Маше (13 лет) звонит «мама» плачет: «Дочка, мне срочно нужны 50 тысяч, переведи на этот счёт, я расскажу потом». Голос очень похож. Маша чуть не перевела. Но вспомнила — они с мамой не договаривались о деньгах. Позвонила папе — всё хорошо.</p>
+        <p>Оказалось, мошенники использовали клон голоса из соцсетей.</p>
+
+        <p class="lesson-sub">Чек-лист «Защити себя»</p>
+        <p>Задание: Пройди по пунктам и отметь, что ты уже сделал / сделаешь.</p>
+        <ul class="dash">
+          <li>Настроил приватность в соцсетях (кто видит мои посты).</li>
+          <li>Убрал из открытого доступа свои голосовые сообщения.</li>
+          <li>Придумал с семьёй кодовое слово для проверки при странных звонках.</li>
+          <li>Знаю, что нельзя переводить деньги по срочному звонку.</li>
+          <li>Проверяю подозрительные видео по источнику.</li>
+        </ul>
+        <p>Кодовое слово — это секретное слово, которое знают только члены семьи. Если «мама» звонит и просит денег — спроси кодовое слово. Если не знает — это мошенник.</p>
+
+        <p class="lesson-sub">Домашнее задание</p>
+        <p>Обсудить с семьёй и придумать кодовое слово. Написать в LMS: «Мы придумали кодовое слово» (само слово не писать!).</p>
+      </div>
+
+      <!-- Блок 4 -->
+      <h3>Блок 4. ИИ в Физическом Мире</h3>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Уроки 11–12. Умные устройства: ИИ + Volvox EDU</h3>
+          <span class="badge badge-method">Очно · 2 × 45 мин · Volvox EDU</span>
+        </div>
+
+        <p class="lead"><strong>Оборудование:</strong> Volvox EDU (Arduino, сервоприводы, веб-камера).</p>
+
+        <p class="lesson-sub">План урока 11 (Железо и код)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Техника безопасности</td><td>5 мин</td></tr>
+              <tr><td>2. Подключение сервопривода</td><td>15 мин</td></tr>
+              <tr><td>3. Библиотека Servo.h</td><td>10 мин</td></tr>
+              <tr><td>4. Первый запуск</td><td>10 мин</td></tr>
+              <tr><td>5. Мини-квиз</td><td>5 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">План урока 12 (Связка ИИ + Физика)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Настройка компьютерного зрения</td><td>15 мин</td></tr>
+              <tr><td>2. Связка «камера → Arduino → серво»</td><td>20 мин</td></tr>
+              <tr><td>3. Тестирование в парах</td><td>10 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Мини-лекция «Сервопривод»</p>
+        <p>Сервопривод — это мотор, который поворачивается на точный угол (от 0° до 180°).</p>
+        <p>Используется в роботах, шлагбаумах, манипуляторах.</p>
+        <p>3 провода:</p>
+        <ul class="dash">
+          <li>Коричневый/чёрный — GND (земля);</li>
+          <li>Красный — 5V (питание);</li>
+          <li>Оранжевый/жёлтый — Сигнал (пин 9).</li>
+        </ul>
+        <p><strong>ВАЖНО:</strong> мощные сервоприводы питать от внешнего блока 5V, а не от Arduino!</p>
+
+        <p class="lesson-sub">Пошаговая инструкция</p>
+        <p><strong>Шаг 1. Подключение:</strong></p>
+        <ul class="dash">
+          <li>Сигнальный провод → пин 9;</li>
+          <li>Красный → 5V (внешний блок!);</li>
+          <li>Чёрный → GND.</li>
+        </ul>
+        <p><strong>Шаг 2. Код в Arduino IDE:</strong></p>
+        <div class="code-block">#include &lt;Servo.h&gt;      // Подключаем библиотеку
+
+Servo myservo;           // Создаём объект
+
+void setup() {
+  myservo.attach(9);     // Привязываем к пину 9
+}
+
+void loop() {
+  myservo.write(0);      // Поворот на 0°
+  delay(1000);
+  myservo.write(90);     // Поворот на 90°
+  delay(1000);
+  myservo.write(180);    // Поворот на 180°
+  delay(1000);
+}</div>
+        <p><strong>Шаг 3.</strong> Загрузи код (кнопка → в Arduino).</p>
+
+        <p class="lesson-sub">Задание «Умный шлагбаум»</p>
+        <p>Легенда: Делаем шлагбаум для «умной парковки».</p>
+        <p>Логика:</p>
+        <ul class="dash">
+          <li>Если камера видит красный мяч (сигнал от ИИ = 1) → серво на 90° (шлагбаум открыт);</li>
+          <li>Если не видит → серво на 0° (шлагбаум закрыт).</li>
+        </ul>
+        <p>Настройка компьютерного зрения:</p>
+        <ul class="dash">
+          <li>Открой Teachable Machine (teachablemachine.withgoogle.com);</li>
+          <li>Создай проект «Image project»;</li>
+          <li>Обучи на 2 класса: «Красный мяч» и «Пусто»;</li>
+          <li>Экспортируй модель.</li>
+        </ul>
+        <p>Код-связка (упрощённо):</p>
+        <div class="code-block">#include &lt;Servo.h&gt;
+Servo myservo;
+
+void setup() {
+  myservo.attach(9);
+  Serial.begin(9600);  // Для связи с ПК
+}
+
+void loop() {
+  if (Serial.available()) {
+    char cmd = Serial.read();
+    if (cmd == '1') {       // ИИ увидел объект
+      myservo.write(90);    // Открыть
+    } else if (cmd == '0') {
+      myservo.write(0);     // Закрыть
+    }
+  }
+}</div>
+
+        <p class="lesson-sub">Квиз (5 вопросов)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="c-no">№</th><th>Вопрос</th><th>Ответ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-no">1</td><td>Какой диапазон углов сервопривода?</td><td>0–180°</td></tr>
+              <tr><td class="c-no">2</td><td>К какому пину подключать сигнал?</td><td>Пин 9</td></tr>
+              <tr><td class="c-no">3</td><td>Зачем нужна библиотека Servo.h?</td><td>Для упрощения управления</td></tr>
+              <tr><td class="c-no">4</td><td>Почему нужно внешнее питание?</td><td>Мотор потребляет много тока</td></tr>
+              <tr><td class="c-no">5</td><td>Какой функцией задаём угол?</td><td>myservo.write(угол)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 13. Экология и ИИ: алгоритмы, спасающие планету</h3>
+          <span class="badge badge-method">Дистанционно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">Структура</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Лекция с кейсами</td><td>10 мин</td></tr>
+              <tr><td>2. Мини-проект в группе</td><td>25 мин</td></tr>
+              <tr><td>3. Презентация идей</td><td>10 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Кейсы (текст лекции)</p>
+        <p><strong>Кейс 1. Леса:</strong> ИИ анализирует спутниковые снимки и находит незаконные вырубки за 24 часа (вместо месяцев).</p>
+        <p><strong>Кейс 2. Мусор:</strong> Роботы с компьютерным зрением сортируют мусор на конвейере быстрее людей.</p>
+        <p><strong>Кейс 3. Энергия:</strong> ИИ в умных городах снижает расход электричества на 20–30%.</p>
+        <p><strong>Кейс 4. Океан:</strong> Дроны с ИИ собирают пластик, распознавая его в воде.</p>
+
+        <p class="lesson-sub">Мини-проект</p>
+        <p>Задание (в группах 3–4 человека): придумай ИИ-устройство для экологии в своей школе или районе.</p>
+        <p>Шаблон:</p>
+        <ul class="dash">
+          <li><strong>Проблема:</strong> (например, мусор в столовой);</li>
+          <li><strong>Решение:</strong> (ИИ-камера, которая распознаёт тип мусора);</li>
+          <li><strong>Как работает:</strong> (камера → ИИ → сигнал → сортировщик);</li>
+          <li><strong>Польза:</strong> (меньше мусора, переработка).</li>
+        </ul>
+        <p>Результат: Схема + 1 слайд. Загрузить в LMS.</p>
+      </div>
+
+      <!-- Блок 5 -->
+      <h3>Блок 5. Ответственное Будущее</h3>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 14. Проектная мастерская: ИИ-помощник для школы</h3>
+          <span class="badge badge-method">Очно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">План</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Генерация идей</td><td>10 мин</td></tr>
+              <tr><td>2. Работа в группах (канвас)</td><td>25 мин</td></tr>
+              <tr><td>3. Питчинг</td><td>10 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Идеи для вдохновения</p>
+        <ul class="dash">
+          <li>Бот-навигатор по школе;</li>
+          <li>ИИ-помощник в столовой (рекомендует блюда по аллергии);</li>
+          <li>Система распознавания мусора;</li>
+          <li>Тьютор по математике;</li>
+          <li>ИИ-садовник (следит за растениями в классе).</li>
+        </ul>
+
+        <p class="lesson-sub">Проектный канвас (раздатка A3)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Блок</th><th>Что писать</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Проблема</td><td>Какую проблему решаем?</td></tr>
+              <tr><td>Решение</td><td>Какой ИИ используем?</td></tr>
+              <tr><td>Целевая аудитория</td><td>Для кого?</td></tr>
+              <tr><td>Как работает</td><td>Схема</td></tr>
+              <tr><td>Этические риски</td><td>Что может пойти не так?</td></tr>
+              <tr><td>Польза</td><td>Кому и чем поможет?</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Питчинг</p>
+        <p>Каждая группа — 1 минута на презентацию идеи. Класс голосует за:</p>
+        <ul class="dash">
+          <li>Самый полезный;</li>
+          <li>Самый этичный;</li>
+          <li>Самый креативный.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 15. Онлайн-консультация: тестирование идей</h3>
+          <span class="badge badge-method">Дистанционно · 2 часа</span>
+        </div>
+
+        <p class="lesson-sub">Структура</p>
+        <p><strong>Час 1 (асинхронно):</strong> группы дорабатывают прототипы.</p>
+        <p><strong>Час 2 (синхронно в видеоконференции):</strong> перекрёстная проверка (Red Teaming).</p>
+
+        <p class="lesson-sub">Red Teaming — «Адвокат дьявола»</p>
+        <p>Задание: Группы обмениваются проектами. Каждая группа становится «злым критиком» и ищет уязвимости.</p>
+        <p>Вопросы для критики:</p>
+        <ul class="dash">
+          <li>А вдруг ИИ начнёт грубить?</li>
+          <li>А вдруг утекут данные?</li>
+          <li>А как это влияет на экологию?</li>
+          <li>А что если пользователь — младшеклассник?</li>
+          <li>А если ИИ ошибётся?</li>
+        </ul>
+        <p>Результат: Список из 3–5 рисков + предложения по улучшению.</p>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Урок 16. Защита проектов и «Кодекс ответственного пользователя ИИ»</h3>
+          <span class="badge badge-method">Дист./Очно · 45 мин</span>
+        </div>
+
+        <p class="lesson-sub">План</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Этап</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Защита проектов (3–4 мин на группу)</td><td>25 мин</td></tr>
+              <tr><td>2. Создание Кодекса</td><td>15 мин</td></tr>
+              <tr><td>3. Подписание + сертификаты</td><td>5 мин</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lesson-sub">Кодекс ответственного пользователя ИИ</p>
+        <p>Примерный текст (ученики дополняют):</p>
+        <p>Я, пользователь ИИ, обязуюсь:</p>
+        <ul class="dash">
+          <li>Всегда проверять факты из ИИ;</li>
+          <li>Указывать, когда использовал ИИ;</li>
+          <li>Не использовать ИИ для буллинга и обмана;</li>
+          <li>Уважать авторское право;</li>
+          <li>Защищать свои персональные данные;</li>
+          <li>Помнить, что ИИ — инструмент, а не замена человеку;</li>
+          <li>Сообщать о вредных или опасных применениях ИИ.</li>
+        </ul>
+        <p>Подписание: Каждый ученик ставит цифровую подпись (или подпись на ватмане).</p>
+
+        <p class="lesson-sub">Вручение сертификатов</p>
+        <p>Текст сертификата:</p>
+        <p><strong>СЕРТИФИКАТ</strong><br>Выдаётся _________________<br>в успешном прохождении курса<br>«Искусственный интеллект: основы и ответственность»<br>Дата: 23 декабря 2026 г.<br>Подпись учителя: ___________</p>
+      </div>
+
+      <!-- Приложения -->
+      <h3>Приложения</h3>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Приложение 1. Шпаргалка учителя по отечественным ИИ-сервисам</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Сервис</th><th>Для чего</th><th>Ссылка</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GigaChat</td><td>Текст, диалоги</td><td>gigachat.ai</td></tr>
+              <tr><td>YandexGPT</td><td>Текст, поиск</td><td>ya.ru/ai</td></tr>
+              <tr><td>Kandinsky</td><td>Изображения</td><td>fusionbrain.ai</td></tr>
+              <tr><td>Шедеврум</td><td>Изображения (от Яндекса)</td><td>приложение</td></tr>
+              <tr><td>Jazz (T-bank)</td><td>Музыка</td><td>jazz.tbank.ru</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Приложение 2. Критерии оценки проектов</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Критерий</th><th>3 балла</th><th>2 балла</th><th>1 балл</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Актуальность</td><td>Решает реальную проблему</td><td>Частично решает</td><td>Неясно</td></tr>
+              <tr><td>Техническая реализация</td><td>Есть прототип/схема</td><td>Есть идея</td><td>Только слова</td></tr>
+              <tr><td>Этика</td><td>Учтены риски</td><td>Частично учтены</td><td>Не учтены</td></tr>
+              <tr><td>Презентация</td><td>Ясно, ярко</td><td>Понятно</td><td>Нечётко</td></tr>
+              <tr><td>Командная работа</td><td>Все участвовали</td><td>Большинство</td><td>1–2 человека</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-head">
+          <h3 class="lesson-title">Приложение 3. Список ресурсов для учителя</h3>
+        </div>
+        <ul class="dash">
+          <li>Примерная рабочая программа курса внеурочной деятельности «Искусственный интеллект» (М., 2024);</li>
+          <li>Национальная стратегия развития ИИ до 2030 года;</li>
+          <li>Декларация об ответственной разработке ИИ;</li>
+          <li>Методические материалы Volvox EDU;</li>
+          <li>Платформы: Сферум, ЯКласс, Учи.ру, Stepik.</li>
+        </ul>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h4>Готово!</h4>
+        <p style="margin:0 0 8px;color:var(--muted);font-size:14px">У вас теперь есть полный комплект для проведения всех 16 уроков:</p>
+        <ul class="dash" style="margin-bottom:10px">
+          <li>тексты мини-лекций;</li>
+          <li>интерактивы и игры;</li>
+          <li>квизы с ответами;</li>
+          <li>раздаточные материалы;</li>
+          <li>практические задания;</li>
+          <li>критерии оценки;</li>
+          <li>домашние задания.</li>
+        </ul>
+        <p style="margin:0;color:var(--muted);font-size:14px"><strong>Совет:</strong> все материалы можно оформить в единую презентацию или LMS-курс, чтобы ученики имели доступ 24/7. Успехов в проведении курса!</p>
+      </div>
+
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h4>Методическая рекомендация для учителя</h4>
+      <p style="margin:0;color:var(--muted);font-size:14px">
+        Для успешной реализации дистанционных модулей (уроки 2, 4, 6, 8, 10, 13, 15) крайне важно заранее подготовить яркие интерактивные задания в LMS с автоматической проверкой и ветвлением сценариев, чтобы ученики не просто «читали текст», а сразу применяли знания на практике в безопасной цифровой среде. Очные уроки при этом должны быть максимально динамичными, с постоянным движением, дискуссиями и «железом» (Arduino).
+      </p>
+    </div>
+
+  </section>
+
   <footer class="doc-footer">
     <span>Курс внеурочной деятельности «Искусственный интеллект» · 5 блоков · 17 часов</span>
     <span>Автор: Георгий Жавнерович</span>
@@ -923,63 +2528,44 @@
 
 </div>
 
-<!-- html2pdf.js для прямого сохранения в PDF -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
 <script>
 (function () {
-  var button = document.getElementById('save-pdf');
-  var documentElement = document.getElementById('course-document');
+  /* ── Вкладки ────────────────────────────────── */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var tabPanels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
 
-  if (!button || !documentElement) return;
+  tabButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var targetId = button.getAttribute('data-tab');
 
-  button.addEventListener('click', function () {
-    var originalText = button.textContent;
-    button.disabled = true;
-    button.textContent = 'Готовим PDF…';
+      tabButtons.forEach(function (btn) {
+        btn.setAttribute('aria-selected', btn === button ? 'true' : 'false');
+      });
 
-    var options = {
-      margin: [10, 10, 10, 10],
-      filename: 'kurs_II_Georgiy_Zhavnerovich.pdf',
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#ffffff'
-      },
-      jsPDF: {
-        unit: 'mm',
-        format: 'a4',
-        orientation: 'portrait'
-      },
-      pagebreak: {
-        mode: ['css', 'legacy']
-      },
-      ignoreElements: function (element) {
-        return element.classList && element.classList.contains('no-pdf');
-      }
-    };
-
-    function finish() {
-      button.disabled = false;
-      button.textContent = originalText;
-    }
-
-    if (window.html2pdf) {
-      window.html2pdf()
-        .set(options)
-        .from(documentElement)
-        .save()
-        .then(finish)
-        .catch(function () {
-          finish();
-          window.print();
-        });
-    } else {
-      finish();
-      window.print();
-    }
+      tabPanels.forEach(function (panel) {
+        panel.classList.toggle('active', panel.id === targetId);
+      });
+    });
   });
+
+  /* ── Сохранение в PDF через системную печать ── */
+  var pdfButton = document.getElementById('save-pdf');
+
+  if (pdfButton) {
+    pdfButton.setAttribute(
+      'title',
+      'Откроется диалог печати — выберите «Сохранить как PDF»'
+    );
+
+    pdfButton.addEventListener('click', function () {
+      /* Перед печатью раскрываем все вкладки, чтобы в PDF попал весь материал */
+      tabPanels.forEach(function (panel) {
+        panel.classList.add('active');
+      });
+
+      window.print();
+    });
+  }
 })();
 </script>
 
